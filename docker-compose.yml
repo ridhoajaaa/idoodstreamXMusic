@@ -1,0 +1,33 @@
+services:
+  mongo:
+    image: mongo:6
+    container_name: xmusic_db_v2
+    restart: unless-stopped
+    volumes:
+      - mongodb_data_v2:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  idoodstreamxmusicv2:
+    build: .
+    container_name: idoodstreamxmusicv2
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      mongo:
+        condition: service_healthy
+    volumes:
+      - .:/app
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import asyncio; from pyrogram import Client; import config; app=Client('hc', config.API_ID, config.API_HASH, bot_token=config.BOT_TOKEN); asyncio.run(app.get_me())"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  mongodb_data_v2:
+    name: idoodstreamxmusic_v2_data

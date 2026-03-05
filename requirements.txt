@@ -1,0 +1,9 @@
+kurigram>=2.2.19
+tgcrypto==1.2.5
+pymongo[srv]==4.10.1
+python-dotenv==1.0.1
+requests==2.32.3
+Pillow==11.0.0
+py-tgcalls==2.2.11
+yt-dlp==2026.03.03
+aiohttp==3.9.5
