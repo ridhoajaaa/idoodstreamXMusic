@@ -4,6 +4,15 @@ from XMusic.utils.decorators import capture_err
 from XMusic.utils.inline import START_BUTTON, HELP_MAIN_BUTTON, BACK_HELP
 from config import PREFIX
 
+@Client.on_message(filters.command("ping", PREFIX))
+@capture_err
+async def ping_cmd(client, message):
+    start = time.time()
+    reply = await message.reply_text("Pinging...")
+    end = time.time()
+    ms = round((end - start) * 1000)
+    await reply.edit_text(f"Pong! 🏓\nLatency: {ms}ms")
+
 @Client.on_message(filters.command("start", PREFIX))
 @capture_err
 async def start_cmd(client, message):
@@ -41,7 +50,7 @@ async def help_callback(client, query):
     
     elif data == "help_main":
         await query.edit_message_text(
-            "Help and Documentation Center.\n\n" \
+            "Help and Documentation Center.\n\n"
             "Please select a specialized category from the grid below to view "
             "the detailed command descriptions and usage instructions for each module:",
             reply_markup=HELP_MAIN_BUTTON
@@ -137,5 +146,21 @@ async def help_callback(client, query):
             "• /id - Retrieve your unique ID and the Chat ID\n"
             "• /ping - Check the current bot latency and server status\n"
             "• /dice, /dart, /basket, /ball, /football, /jackpot - Interactive mini-games"
+        )
+        await query.edit_message_text(text, reply_markup=BACK_HELP)
+
+    elif data == "help_predict":
+        text = (
+            "Match Prediction Module\n\n"
+            "Statistical predictions for football and esports matches. "
+            "Data is fetched from multiple sports APIs in real-time.\n\n"
+            "• /matches - Browse match predictions\n\n"
+            "Navigation:\n"
+            "  ⚽ Football → Club League / National Team\n"
+            "  → Live / Today / Tomorrow\n"
+            "  → Grouped by league with 1X2 prediction + odds\n\n"
+            "  🎮 Esports → Live / Upcoming\n"
+            "  → CS2, Valorant, Mobile Legends, Dota2, PUBG, etc\n\n"
+            "Note: Predictions are statistical analysis only, not a guarantee of match results."
         )
         await query.edit_message_text(text, reply_markup=BACK_HELP)

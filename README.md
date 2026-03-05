@@ -2,7 +2,7 @@
 
 > Ultra-Lightweight Telegram Music Bot — Fast, Clean, No Bloat.
 
-Versi remake total dari base bot musik Telegram (terinspirasi dari *AnnieXMusic* / *YukkiMusic*). Dibangun ulang dari nol dengan fokus pada performa, efisiensi server, dan arsitektur yang bersih.
+Versi remake total dari base bot musik Telegram ([AnnieXMusic](https://github.com/CertifiedCoders/AnnieXMusic) dan [YukkiMusicBot](https://github.com/TeamYukki/YukkiMusicBot)). Dibangun ulang dari nol dengan fokus pada performa, efisiensi server, dan arsitektur yang bersih.
 
 ---
 
@@ -109,7 +109,7 @@ idoodstreamXMusic/
         │   └── play_variants.py
         ├── predict/
         │   ├── __init__.py
-        │   └── matches.py        # Plugin prediksi pertandingan
+        │   └── matches.py        # Plugin prediksi /matches
         └── sticker/
             ├── stickers.py
             └── extra_sticker.py

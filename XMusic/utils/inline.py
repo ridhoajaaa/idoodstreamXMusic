@@ -35,6 +35,9 @@ HELP_MAIN_BUTTON = InlineKeyboardMarkup([
         InlineKeyboardButton("Info", callback_data="help_info"),
     ],
     [
+        InlineKeyboardButton("Predict", callback_data="help_predict"),
+    ],
+    [
         InlineKeyboardButton("Main Menu", callback_data="start_back")
     ]
 ])
